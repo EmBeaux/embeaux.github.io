@@ -28,7 +28,8 @@
     "semantic-ui-css": "^2.5.0",
     "semantic-ui-react": "^2.1.4",
     "sort-by": "^1.2.0",
-    "sweetalert2": "^11.7.27"
+    "sweetalert2": "^11.7.27",
+    "three": "0.180.0"
   },
   "devDependencies": {
     "@types/react": "^18.2.15",

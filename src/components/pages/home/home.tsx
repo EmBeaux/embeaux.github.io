@@ -14,7 +14,7 @@ import ContactMeForm from './contact-me-form.tsx';
 import './home.css';
 
 const metrics = [
-    { label: '7+ years', detail: 'Building enterprise-grade web applications.' },
+    { label: '8 years', detail: 'Building software.' },
     { label: 'AI Engineering', detail: 'LLMs, RAG, vector search, multi-agent workflows.' },
     { label: 'Legacy → Modern', detail: 'AngularJS and Vue migrations to React/TypeScript.' },
 ];
@@ -112,12 +112,20 @@ function Home() {
             <section className="section hero">
                 <h1>Matthew Bowler</h1>
                 <p className="hero-subtitle">
-                    Senior Full-Stack Engineer with 7+ years building high-performance web apps.
+                    Senior Full-Stack Engineer with 8 years of experience building software.
                     Currently focused on AI engineering: integrating LLMs, vector search, and
                     embeddings into production developer tooling, and designing the
                     conversational interfaces around them.
                 </p>
                 <div className="hero-actions">
+                    <Button component="a" href="/" variant="default"
+                        rightIcon={<IconArrowUpRight size={16} />}>
+                        Explore my projects
+                    </Button>
+                    <Button component="a" href="/frontera/?view=walk" variant="default"
+                        rightIcon={<IconArrowUpRight size={16} />}>
+                        Walk through Frontera
+                    </Button>
                     <Button
                         component="a"
                         href={resumeHref}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/jpeg" href="/headshot.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matthew Bowler · Project gallery</title>
+  <script>if(window.parent!==window)document.documentElement.className='dialog-view'</script>
+  <meta name="description" content="Explore Matthew Bowler’s work in product engineering and applied AI. Follow a Hermes task, walk through Frontera and try Software Factory and EpicAtlas.">
+  <link rel="stylesheet" href="/projects/site.css">
+ </head>
+ <body>
+<main id="mb-explore" aria-label="Matthew Bowler’s projects">
+ <div class="ex-shell" data-scene="0">
+  <div class="ex-stage">
+   <canvas class="ex-view" role="img" aria-label="Illustrated Hermes swarm"></canvas>
+   <header>
+    <div class="ex-logo">
+     <b><a href="/">Matthew Bowler</a></b>
+     <i>8 years building software</i>
+    </div>
+    <a class="ex-mark" href="/experience/">Experience ↗</a>
+    <button class="ex-motion" type="button" aria-label="Pause animation">
+     <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 3H8V17H4ZM12 3H16V17H12Z"/></svg>
+    </button>
+   </header>
+   <div class="ex-text">
+    <div aria-live="polite">
+     <div class="ex-category">Agent orchestration</div>
+     <h1>Hermes</h1>
+     <p>I built a swarm to help make my game, Frontera. Follow a task from the first design decision to the streets it changes.</p>
+    </div>
+    <a class="ex-open" href="/frontera/" hidden>Full island view ↗</a>
+    <div class="ex-actions">
+     <button class="ex-back" type="button" aria-label="Previous step" hidden>←</button>
+     <button class="ex-next" type="button"><span>Follow a task</span><span aria-hidden="true">↗</span></button>
+    </div>
+   </div>
+   <iframe class="ex-town" title="Explore Frontera in 3D" hidden allowfullscreen></iframe>
+   <section class="ex-cli" hidden aria-label="Software Factory simulated terminal">
+    <div class="ex-terminal">
+     <div class="ex-bar"><span>~/software-factory</span><span>DEMO</span></div>
+     <div class="ex-log">
+      <div class="ex-command">$ factory new <em>fiber-routes</em></div>
+      <div class="ex-request"><span aria-hidden="true">› </span><span class="ex-typed"></span><i aria-hidden="true"></i></div>
+      <div class="ex-output"></div>
+     </div>
+     <div class="ex-app" hidden>
+      <div class="ex-app-head"><h2>Fiber routes</h2><span>Sample data</span></div>
+      <div class="ex-sort"><span>Rank by</span>
+       <button type="button" aria-pressed="true">Cost</button>
+       <button type="button" aria-pressed="false">Distance</button>
+      </div>
+      <ol aria-live="polite"></ol>
+     </div>
+    </div>
+    <div class="ex-phases" role="group" aria-label="Build stages">
+     <button type="button">Request</button><button type="button">Sprints</button><button type="button">Plan</button><button type="button">Build</button><button type="button">App</button>
+    </div>
+   </section>
+   <section class="ex-viewer" aria-label="Bastion One viewer screenshots" hidden>
+    <div class="ex-views">
+     <button type="button" aria-pressed="true">Swarm</button>
+     <button type="button" aria-pressed="false">Dependencies</button>
+     <button type="button" class="ex-expand" aria-expanded="false">Expand ↗</button>
+    </div>
+    <div class="ex-viewport">
+     <button type="button" class="ex-photo" aria-label="Enlarge screenshot">
+      <img alt="Bastion One Swarm view showing Hermes, the history workers and the completed Grafana catalogue." src="/epicatlas/swarm.png">
+      <img alt="Bastion One Dependencies view. The top row shows an invalid response followed by reanalysis and a successful result." src="/epicatlas/dependencies.png" hidden>
+     </button>
+    </div>
+    <div class="ex-caption">Bastion One · Grafana 2020</div>
+   </section>
+   <div class="ex-tags"></div>
+  </div>
+  <aside class="ex-catalogue" hidden>
+   <span>As an open-source advisor to Bastion One, I worked on AITS integrations.</span>
+   <span>From Epic 9 &nbsp; <a href="https://github.com/grafana/grafana/pull/22372" target="_blank" rel="noopener noreferrer">Slack alerts ↗</a> &nbsp; <a href="https://github.com/grafana/grafana/pull/25265" target="_blank" rel="noopener noreferrer">React forms ↗</a></span>
+  </aside>
+  <nav aria-label="Projects">
+   <button type="button" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M1 14Q9 13 12 12Q10 6 4 2Q14 6 16 11L22 9L27 10L20 13Q19 20 9 26Q14 20 14 14L2 18L7 15Z" fill="currentColor" stroke-width=".6"/></svg>Hermes</button>
+   <button type="button" aria-pressed="false"><svg viewBox="0 0 28 28"><path d="M4 24V8H8V12H12V8H16V12H20V8H24V24H17V19Q14 13 11 19V24ZM14 8V2L22 4 14 6"/></svg>Frontera</button>
+   <button type="button" aria-pressed="false"><svg viewBox="0 0 28 28"><path d="M2 5H26V23H2ZM7 10L11 14 7 18M14 18H21"/></svg>Software Factory</button>
+   <button type="button" aria-pressed="false"><svg viewBox="0 0 28 28"><path d="M1 23L12 5 23 23ZM16 12L20 7 27 23H23M8 12L12 15 15 10"/></svg><span>EpicAtlas <small>Bastion One</small></span></button>
+  </nav>
+ </div>
+</main>
+  <footer>
+   <span>Product engineering &amp; applied AI</span>
+   <a href="https://github.com/EmBeaux">GitHub</a>
+   <a href="https://www.linkedin.com/in/matthew-bowler-emb/">LinkedIn</a>
+   <a href="mailto:mattrbowler@gmail.com">Email me ↗</a>
+  </footer>
+  <script type="module" src="/projects/site.js"></script>
+ </body>
+</html>

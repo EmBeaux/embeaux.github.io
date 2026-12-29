@@ -58,7 +58,7 @@ function AboutMe() {
                 <Text c="dimmed" size="md" style={{ lineHeight: 1.7, maxWidth: 760 }}>
                     I have a knack for simplifying complex datasets and bridging the gap
                     between deep technical work and the people who depend on it. After
-                    7+ years in the field, I&apos;m as interested in shaping teams and
+                    8 years in the field, I&apos;m as interested in shaping teams and
                     process as I am in shipping code.
                 </Text>
             </section>

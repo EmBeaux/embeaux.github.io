@@ -1,0 +1,156 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: light;
+  --vellum: #fbf0d1;
+  --gold: #e6c181;
+  --ink: #27231c;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: 'Segoe UI', system-ui, sans-serif;
+  font: 16px/1.4 var(--sans);
+  background: #28261d;
+  color: var(--vellum);
+}
+body, p, h1 { margin: 0 }
+body { overflow: hidden }
+[hidden] { display: none !important }
+button, a {
+  font: inherit; color: inherit; text-decoration: none;
+  cursor: pointer; touch-action: manipulation;
+}
+button { border: 0; padding: 0; background: none }
+button, nav a { min-height: 44px; display: inline-flex; justify-content: center; align-items: center; gap: 9px }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px }
+button svg { width: 19px; height: 19px; stroke-width: 1.65 }
+#walk, #island, #interaction, .hud, #cover { position: absolute; inset: 0; width: 100%; height: 100% }
+#island, .hud { pointer-events: none }
+#interaction { touch-action: none; cursor: grab; outline: none }
+#interaction:active { cursor: grabbing }
+#interaction:focus-visible:not(.pointer) { box-shadow: inset 0 0 0 3px var(--gold) }
+#cover {
+  z-index: 5; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; padding: 30px; background: radial-gradient(ellipse at center,#414237,#1f211c);
+}
+#cover h1 { font: 400 clamp(50px,8vw,91px) var(--serif); letter-spacing: -.055em; margin: 8px 0 }
+#cover p { max-width: 30em }
+#cover a { font: italic 18px var(--serif); color: var(--gold); padding: 18px; text-decoration: underline; text-underline-offset: 4px }
+.hud {
+  --inset: clamp(22px,4vw,80px);
+  --bottom: max(env(safe-area-inset-bottom),clamp(23px,5vh,70px));
+  background: linear-gradient(to bottom, #110f0ec4 0%, #1b150c55 12%, transparent 25%, transparent 57%, #1a120c66 74%, #171109df 100%);
+  text-shadow: 0 2px 5px #1b1108b0;
+}
+.hud a, .hud button { pointer-events: auto }
+header {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: max(env(safe-area-inset-top),clamp(18px,3.9vh,45px)) var(--inset) 0;
+}
+.signature { display: grid; gap: 5px; white-space: nowrap }
+.signature b { font: 400 clamp(24px,2.5vw,41px)/1.1 var(--serif); letter-spacing: -.045em }
+.signature span { font: italic clamp(13px,1.18vw,19px) var(--serif) }
+nav { display: flex; align-items: center; gap: clamp(18px,2.6vw,42px); font-weight: 600; font-size: 15px }
+.hud button { text-shadow: inherit }
+.hud a:hover, .hud button:not(.paper):hover { color: #ffd492 }
+.hud .paper {
+  background: var(--vellum); padding: 0 20px; color: var(--ink); text-shadow: none;
+  font: 600 15px/1.1 var(--sans); min-height: 47px;
+  border: 1px solid #fff3d6; border-radius: 3px; box-shadow: inset 0 0 0 3px var(--vellum), inset 0 0 0 4px #bca579, 0 3px 12px #27180942;
+}
+.hud .paper:hover { background: #fff7e7; transform: translateY(-1px) }
+.location {
+  position: absolute; top: max(env(safe-area-inset-top),clamp(26px,5vh,53px)); left: 50%; transform: translateX(-50%);
+  font: 500 12px/1.5 var(--sans); letter-spacing: .22em; text-align:center; text-transform: uppercase;
+}
+.location:after {
+  content: ''; display: block; height: 8px; margin: 7px auto 0; width: 144px;
+  background: linear-gradient(90deg,transparent,#e9cd94 44%,transparent 44% 56%,#e9cd94 56%,transparent) center/100% 1px no-repeat,
+              linear-gradient(45deg,transparent 25%,#ecd19b 25% 75%,transparent 75%) center/8px 8px no-repeat;
+}
+#story {
+  position: absolute; left: 50%; bottom: var(--bottom); transform: translateX(-50%);
+  width: min(760px,92vw); display: grid; grid-template-columns: minmax(0,1fr); text-align: center; gap: clamp(14px,2.3vh,25px);
+}
+.speaker { display: flex; gap: 17px; justify-content: center; align-items: center; margin: 0 0 9px }
+.speaker span, .map-title small {
+  font: 600 12px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .22em; color: #ffdda3;
+}
+.speaker:before,.speaker:after { content: ''; width: 95px; height: 1px; background: linear-gradient(90deg,transparent,#ecd49c) }
+.speaker:after { transform: rotate(180deg) }
+.speaker span { white-space: nowrap }
+.speaker em { display: none; font-style: normal }
+.conversation p,.route {
+  font: 400 clamp(22px,2.05vw,34px)/1.27 var(--serif);
+  text-wrap: balance; letter-spacing: -.015em; color: #fff6e0;
+  text-shadow: 0 2px 5px #160e06,0 0 24px #160e06cc;
+}
+.route { font-size: clamp(18px,1.66vw,26px); font-style: italic }
+.choices { display: flex; align-items: center; justify-content: center; gap: 26px; font-size: 15px; font-weight: 600 }
+.step { font-weight: 600 }
+.minor { font-weight: 400; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #e4cba897 }
+kbd { border: 1px solid #84714e; border-radius: 3px; padding: 3px 6px; font: 600 12px/1 var(--sans) }
+.hints { position: absolute; left: var(--inset); bottom: var(--bottom); font-size: 13px; padding-bottom: 10px }
+#pad { display: none }
+#reveal { position: absolute; bottom: 10px; right: 12px; color: white; opacity: .3; text-shadow: 0 1px 3px #141008 }
+.overlook { position: absolute; inset: auto var(--inset) var(--bottom); display: flex; justify-content: space-between; gap: 20px; align-items: center }
+.map-title p { margin-top: 6px; font: 19px var(--serif) }
+.map-tools { display: flex; gap: 3px }
+.map-tools button, #pad button {
+  background: #231e17a8; color: var(--vellum); border: 1px solid #f4dcad85; border-radius: 3px; min-width: 46px; min-height: 46px;
+}
+#pan { padding: 0 16px }
+.map-tools button[aria-pressed=true], #pad button:active { background: var(--vellum); color: var(--ink); text-shadow: none }
+dialog { width: min(1160px,94vw); height: min(900px,92dvh); max-width: none; max-height: none; background: #f5efdf; padding: 0; border: 0; border-radius: 5px; box-shadow: 0 28px 80px #100a0660 }
+dialog::backdrop { background: #1610069c; backdrop-filter: blur(6px) }
+.gallery { display: flex; flex-direction: column; height: 100% }
+.gallery-top { display: flex; min-height: 55px; justify-content: space-between; align-items: center; background: #292a22; color: var(--vellum); padding: 3px 3.5%; gap: 10px }
+.gallery-top span { display: flex; align-items: center; gap: 9px; font: 18px var(--serif) }
+.gallery-top button { font: 500 14px var(--sans) }
+.gallery-top button:hover { color: var(--gold) }
+iframe { flex: 1; width: 100%; border: 0; min-height: 0 }
+@media (pointer:coarse),(max-width:760px) {
+  #pad { display: grid; position: absolute; right: 12px; bottom: 150px; grid-template-columns: repeat(3,46px); gap: 4px }
+  #pad button { touch-action: none; font-size: 21px }
+  #pad button:first-child { grid-column: 2 }
+  #pad button:nth-child(2) { grid-column: 1 }
+  .hints,kbd { display: none }
+}
+@media(max-width:1000px) {
+  .speaker em { display: inline }
+  .speaker:before, .speaker:after { flex-shrink: 1; min-width: 0 }
+  .location { display: none }
+  .hints { font-size: 12px; bottom: 4px; padding: 0 }
+}
+@media(max-width:760px) {
+  .hud { --inset: 16px; --bottom: max(23px,env(safe-area-inset-bottom)) }
+  header { gap: 9px }
+  .signature b { font-size: clamp(18px,4.85vw,25px) }
+  .signature span { font-size: 12px }
+  nav { font-size: 14px; gap: 10px }
+  nav a, nav button:not(.paper) svg { display: none }
+  .hud nav .paper { padding: 0 11px; font-size: 13px }
+  .speaker { margin-bottom: 7px; gap: 9px }
+  .speaker span { font-size: 11px; letter-spacing: .17em }
+  .conversation p { font-size: clamp(19px,5.15vw,25px) }
+  .choices { gap: 18px; font-size: 14px }
+  .choices .paper { padding: 0 15px; font-size: 14px }
+  .overlook { flex-direction: column; text-align: center; gap: 12px }
+  .map-title p { font-size: 16px }
+  .gallery-top span { font-size: 0; gap: 0 }
+  dialog { width: 100%; height: 100dvh; border-radius: 0 }
+}
+@media(max-width:380px){
+  .hud { --inset: 10px }
+  nav .paper svg { display: none }
+  .signature span { font-size: 11px }
+  .choices { gap: 13px; font-size: 13px }
+  .choices .paper { padding: 0 12px; font-size: 13px }
+  .compact .choices { flex-wrap: wrap; gap: 0 13px }
+}
+@media(max-height:540px){
+  .hud { --bottom: 10px }
+  header { padding-top: 9px }
+  .signature span, .hints,.speaker { display: none }
+  .conversation p { font-size: 17px; max-width: 72ch; margin: auto }
+  #story { gap: 5px }
+  #pad { bottom: 80px }
+  .overlook { flex-direction: row; text-align: left }
+}
