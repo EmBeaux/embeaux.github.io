@@ -1,4 +1,5 @@
 const stations = [
+  {key:'bio', names:['meet-matt','about'], title:'Meet Matt', label:'My family, my career and how I got into games'},
   {key:'hermes', names:['hermes-worker','hermes-review'], title:'Hermes', label:'A request through the swarm'},
   {key:'software-factory', names:['factory-plan','factory-app'], title:'Software Factory', label:'From a consultant’s brief to a working app'},
   {key:'bastion-one', names:['epicatlas','dependencies','bastion'], title:'Bastion One', label:'Tracing a multi-agent run'},

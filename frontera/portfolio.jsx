@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { IconMap, IconBooks, IconArrowRight, IconWalk, IconHandMove, IconRotate, IconPlus, IconMinus, IconCompass } from '@tabler/icons-react'
 import { Station } from './Station.jsx'
-import { stationName, stationFor } from './stations.js'
+import stations, { stationName, stationFor } from './stations.js'
+
+const story={
+  bio:'I started modding games at 12. Now you’re walking through one I built. Come meet my family and see how I got here.',
+  hermes:'I built a swarm to help make Frontera. Follow a request through Hermes and see why I sent the forge back for another pass.',
+  'software-factory':'This is Software Factory. I built it so a consultant could describe a tool in plain English and get a working app.',
+  'bastion-one':'When a worker gets stuck, how do you know what else is waiting on it? I’ll show you the trace in Bastion One.',
+  frontera:'This island runs a small part of my C++ game in your browser. Come see the full game in motion.'
+}
 
 function currentProject() {
   const name = location.hash.slice(1)
@@ -47,13 +55,7 @@ export default function Portfolio(){
   const free=phase==='free'
   const stop=phase==='stop'
   const walking=phase==='walking'
-  const chapter=['Hermes','Software Factory','Bastion One','Frontera'][index]
-  const story=[
-    'I built a swarm to help make Frontera. Follow a request through Hermes and see why I sent the forge back for another pass.',
-    'This is Software Factory. I built it so a consultant could describe a tool in plain English and get a working app.',
-    'When a worker gets stuck, how do you know what else is waiting on it? I’ll show you the trace in Bastion One.',
-    'This island runs a small part of my C++ game in your browser. Come see the full game in motion.'
-  ]
+  const chapter=stations[index]
   return <main id="walk" className={model?'overhead':''}>
     <canvas id="island" aria-hidden="true"/>
     <div id="interaction" tabIndex="0" role="group" aria-label="Explore the village"/>
@@ -82,20 +84,22 @@ export default function Portfolio(){
           <button id="reset" aria-label="Reset island" onClick={()=>act('reset')}><IconRotate/></button>
         </div>
       </div>:<>
-        <div className="location">{free?'Free walk':walking?'Following Matt':stop?'Stop '+(index+1)+' of 4':'Frontera'}</div>
+        <div className="location">{free?'Free walk':walking?'Following Matt':stop?'Stop '+(index+1)+' of '+stations.length:'Frontera'}</div>
         <section id="story" className={free||walking?'compact':''} aria-label="Village guide">
           {!free&&!walking&&!waiting && <div className="conversation">
-            <div className="speaker"><span>{stop?<><em>{index+1} / 4 &nbsp; · &nbsp; </em>{chapter}</>:'Matt Bowler'}</span></div>
-            <p aria-live="polite">{stop?story[index]:phase==='approach'?'Welcome to Frontera!':'I’m Matt. I built this village to show you my work. Follow me to the first table.'}</p>
+            <div className="speaker"><span>{stop?<><em>{index+1} / {stations.length} &nbsp; · &nbsp; </em>{chapter.title}</>:'Matt Bowler'}</span></div>
+            <p aria-live="polite">{stop?story[chapter.key]:phase==='approach'?'Welcome to Frontera!':'I’m Matt. Before I show you what I’ve built, let me introduce myself. Follow me to the book.'}</p>
           </div>}
-          {walking && <p className="route" aria-live="polite">On the way to {chapter}</p>}
-          {free && !near && <p className="route">Find a glowing table to explore a project.</p>}
+          {walking && <p className="route" aria-live="polite">{chapter.key==='bio'?'Follow Matt to the book':'On the way to '+chapter.title}</p>}
+          {free && !near && <p className="route">Find a glowing table to explore a story.</p>}
           <div className="choices">
-            {(stop || free&&near) && <button id="interact" className="paper" onClick={()=>act('interact')}><kbd>E</kbd> Interact{free?' · '+stationName(near):''}</button>}
+            {(stop || free&&near) && <button id="interact" className="paper" onClick={()=>act('interact')}><kbd>E</kbd>
+              {near==='bio'?'Open the book':free?'Interact · '+stationName(near):'Interact'}
+            </button>}
             {!free&&!walking&&!stop && <button className="paper" onClick={()=>act('next')}>Follow Matt <IconArrowRight/></button>}
-            {stop&&<button className="step" onClick={()=>act('next')}>{index===3?'Finish tour':'Next stop'} <IconArrowRight/></button>}
+            {stop&&<button className="step" onClick={()=>act('next')}>{index===stations.length-1?'Finish tour':'Next stop'} <IconArrowRight/></button>}
             {walking && <button className="step" onClick={()=>act('skip')}>Skip walk <IconArrowRight/></button>}
-            <button className="minor" onClick={()=>act(free?'resume':'free')}>{free?(index===4?'Restart tour':'Resume tour'):'Free walk'}</button>
+            <button className="minor" onClick={()=>act(free?'resume':'free')}>{free?(index===stations.length?'Restart tour':'Resume tour'):'Free walk'}</button>
           </div>
         </section>
         {free && <div className="hints">WASD to move &nbsp; · &nbsp; Drag to look</div>}

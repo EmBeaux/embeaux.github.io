@@ -1,0 +1,90 @@
+.bio {
+  --green:#375545;
+  line-height:1.55;
+  text-wrap:pretty;
+}
+.bio-spread {
+  display:grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items:start;
+  gap:var(--space);
+}
+.bio h3 { margin:0; font:400 clamp(29px,2.8vw,38px)/1.1 var(--serif); letter-spacing:-.04em }
+.bio p+p { margin-top:14px }
+.bio-byline { display:flex; align-items:center; gap:16px; margin:0 0 16px }
+.bio-byline img {
+  width:clamp(74px,6.6vw,96px); aspect-ratio:1; border-radius:50%;
+  object-fit:cover; object-position:center 19%; border:3px solid #fffcf5;
+  box-shadow:0 0 0 1px #bcaf97,0 2px 5px #48321322;
+}
+.bio-byline span { display:flex; align-items:center; gap:4px; margin-top:5px; color:var(--rust); font-size:14px }
+.bio-lead,.bio-coda { font:400 clamp(20px,1.8vw,24px)/1.32 var(--serif); letter-spacing:-.018em; color:var(--green) }
+
+.bio-album { min-width:0; margin-top:3px }
+.bio-album figure {
+  position:relative; isolation:isolate; margin:0; padding:10px 10px 2px;
+  background:#fffdf6; box-shadow:0 0 0 1px #64522d27,0 4px 10px #38280f20;
+}
+.bio-album figure:before {
+  position:absolute; content:''; inset:0; z-index:-1;
+  background:#fffdf6; box-shadow:0 1px 3px #49371b42;
+  transform:rotate(2deg);
+}
+.album-print {
+  display:flex; justify-content:center; aspect-ratio:5/4;
+  background:#ede6d7; touch-action:pan-y pinch-zoom; cursor:grab; user-select:none;
+}
+.album-print:active { cursor:grabbing }
+.album-print img { width:100%; height:100%; object-fit:contain; min-height:0; pointer-events:none }
+.bio-album figcaption { display:flex; align-items:center; text-align:center; font:italic 17px/1.2 var(--serif); min-height:51px }
+.bio-album figcaption span { flex:1 }
+.bio-album figcaption button { width:44px; color:var(--rust); flex-shrink:0 }
+.bio-album figcaption button:hover { background:#f5eedd; border-radius:50% }
+.album-strip { display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:16px }
+.album-strip button { padding:3px; min-width:0; border-radius:3px; border:1px solid transparent }
+.album-strip button[aria-pressed=true] { border-color:var(--rust); background:#fffdf6 }
+.album-strip button:hover { border-color:var(--muted) }
+.album-strip button:focus-visible { outline-offset:0 }
+.album-strip img { display:block; width:100%; aspect-ratio:1; object-fit:cover }
+
+.bio-career { margin-top:26px; padding-top:24px; border-top:1px solid var(--rule); scroll-margin-top:14px }
+.bio-career h3 { font-size:clamp(26px,2.5vw,34px); margin-bottom:12px }
+.bio-career ol { list-style:none; padding:0; margin:26px 0 23px }
+.bio-career li { display:grid; grid-template-columns:104px 1fr; column-gap:20px }
+.bio-career li>span { color:var(--rust); font:italic 18px/1.3 var(--serif) }
+.bio-career li>div { position:relative; padding:0 0 23px 25px; border-left:1px solid var(--rule) }
+.bio-career li:last-child>div { padding-bottom:0 }
+.bio-career li>div:before {
+  position:absolute; content:''; width:8px; height:8px; top:8px; left:-4.5px;
+  transform:rotate(45deg); background:var(--green); box-shadow:0 0 0 3px var(--paper);
+}
+.bio-career h4 { margin:0 0 5px; font:400 22px/1.13 var(--serif); letter-spacing:-.015em }
+.bio-coda { max-width:60ch }
+.bio-links { margin-top:18px; padding-top:9px; border-top:1px solid var(--rule); display:flex; flex-wrap:wrap; gap:0 22px }
+.bio-links a { display:inline-flex; gap:6px; align-items:center; min-height:44px; font-size:15px; font-weight:600; color:var(--rust) }
+.bio-links svg { width:17px; height:17px }
+.bio-links a:hover { text-decoration:underline; text-underline-offset:4px }
+
+@media(max-width:830px) {
+  .bio-spread { grid-template-columns:1fr; gap:18px }
+  .bio-intro { display:contents }
+  .bio-byline { margin-bottom:0 }
+  .bio p+p { margin-top:0 }
+  .bio-lead { max-width:36ch }
+  .bio-album { grid-row:3; width:min(100%,450px); justify-self:center }
+}
+@media(max-width:620px) {
+  .bio-spread { gap:14px }
+  .bio-byline { gap:12px }
+  .bio-byline img { width:62px }
+  .bio-byline span,.bio-links a { font-size:13px }
+  .bio-album figure { padding:7px 7px 0 }
+  .bio-album figcaption { font-size:16px }
+  .album-strip { margin-top:12px; gap:3px }
+  .album-strip button { padding:2px }
+  .bio-career li { display:block; margin-top:19px }
+  .bio-career li>span { font-size:16px }
+  .bio-career li>div { border:0; padding:3px 0 0 }
+  .bio-career li>div:before { display:none }
+  .bio-career h4 { font-size:21px }
+}

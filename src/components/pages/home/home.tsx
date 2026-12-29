@@ -1,4 +1,3 @@
-import _React from 'react';
 import { Button } from '@mantine/core';
 import {
     IconBrain,
@@ -105,7 +104,7 @@ function Home() {
             <div className="announcement">
                 <span className="announcement-dot" />
                 <p className="announcement-text">
-                    <strong>Personal news:</strong> Jayde and I are expecting our first baby. Joining the Bowler crew soon.
+                    Jayde and I welcomed our first baby. <a href="/#bio">Meet my family in Frontera</a>.
                 </p>
             </div>
 

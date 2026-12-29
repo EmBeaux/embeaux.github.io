@@ -5,19 +5,24 @@ immediately. The tour starts at the arch in first person. Matt walks up,
 waves, introduces the village in text and leads visitors to the first table.
 Advance with **Next stop** or leave with **Free walk**. Reduced motion waits
 for **Follow Matt** and goes directly to each stop. **Resume tour** returns
-to the current stop. After the fourth stop, **Restart tour** returns to the greeting.
+to the current stop. After the fifth stop, **Restart tour** returns to the greeting.
 
-Each of the ten houses has a table outside. The guided route visits Hermes,
-Software Factory, Bastion One, and Frontera. The other tables
-revisit those projects and open related details. Press E or select **Interact**
-to hold the camera and open only that project in a React dialog. Villagers
+The first table just inside the gate holds Matt’s floating book. Select
+**Open the book** to meet Matt, browse six family photos and read his career
+timeline. Swipe the print, use the thumbnails or arrow buttons, or press
+Left or Right with the album focused. **Career** jumps to the timeline.
+
+Each of the ten houses has its own table outside. The guided route continues to
+Hermes, Software Factory, Bastion One and Frontera. The other tables
+revisit those projects and open related details. Tap the active table or its
+display, press E or select **Interact** to open that stop in a dialog. Villagers
 keep walking unless the visitor prefers reduced motion. Close with the X,
 Escape or a click outside the dialog to return to the same stop. On the homepage,
 **Island view** keeps your place on the tour. Drag to orbit or select **Pan**
 and drag. A two-finger gesture pans and zooms the model.
 
 `/projects/` is a separate project index for visitors without WebGL 2 or
-WebAssembly. The same dialogs support direct links to `#hermes`,
+WebAssembly. The same dialogs support direct links to `#bio`, `#hermes`,
 `#software-factory`, `#bastion-one` and `#frontera`. Old EpicAtlas and
 Dependencies links resolve to Bastion One. Hermes follows the forge task
 through a six-step board. Software Factory uses sample routes and real

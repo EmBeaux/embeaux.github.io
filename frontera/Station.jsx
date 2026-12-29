@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { IconArrowRight, IconChevronDown, IconCircuitSwitchClosed, IconTerminal2, IconGitFork, IconBuildingCastle, IconBooks, IconX } from '@tabler/icons-react'
+import { IconArrowRight, IconChevronDown, IconCircuitSwitchClosed, IconTerminal2, IconGitFork, IconBuildingCastle, IconBooks, IconBook, IconX } from '@tabler/icons-react'
+import Bio from './Bio.jsx'
 import Hermes from './Hermes.jsx'
 import Factory from './Factory.jsx'
 import Bastion from './Bastion.jsx'
@@ -9,12 +10,14 @@ import './station.css'
 import stations, {stationFor} from './stations.js'
 const panels={
   projects:[IconBooks,Directory],
+  bio:[IconBook,Bio],
   hermes:[IconCircuitSwitchClosed,Hermes],
   'software-factory':[IconTerminal2,Factory],
   'bastion-one':[IconGitFork,Bastion],
   frontera:[IconBuildingCastle,Game]
 }
 const shortcuts={
+  bio:['Career','.bio-career'],
   hermes:['How it works','.hm-tech'],
   'software-factory':['Metrics','.station-notes'],
   'bastion-one':['Inspect DUT','.call-record'],

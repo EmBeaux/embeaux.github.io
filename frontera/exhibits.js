@@ -237,6 +237,108 @@ function atlas(){
   return finish()
 }
 
+// Local u runs from the binding to the fore-edge of either page.
+// A raised shoulder and a shallow gutter keep the spread legible in profile.
+const pageDepth=u=>.023+.086*u+.067*Math.sin(Math.PI*u)
+function memoir(){
+  const {stamp,thread,fold,finish}=workshop()
+  const leather=0x782d18, ribbon=0xb13321
+  stamp(disc,leather,[0,0,-.044],[.062,.773,.061])
+  for(const y of [-.346,-.286,.286,.346])stamp(disc,gold,[0,y,-.044],[.067,.022,.067])
+  for(const side of [-1,1]){
+    const p=(u,y,d=0)=>[side*(.009+.542*u),y,pageDepth(u)+d]
+    const bound=(u,y)=>[side*(.009+.542*u),y,-.055+.087*u]
+    const quad=(color,a,b,c,d)=>{fold(color,a,b,c);fold(color,c,d,a)}
+    // Leather boards and brass fillets, visible from the street behind the lectern.
+    const tilt=[0,-side*.16,0]
+    stamp(box,leather,[side*.29,0,-.032],[.596,.753,.057],tilt)
+    stamp(box,amber,[side*.29,0,-.032],[.598,.756,.014],tilt)
+    for(const y of [-.322,.322]){
+      stamp(box,gold,[side*.519,y,.008],[.097,.094,.071],tilt)
+      stamp(gem,ivory,[side*.532,y,.008],[.022,.022,.058])
+    }
+    thread(gold,[side*.077,.32,-.103],[side*.514,.32,-.032],
+      [side*.514,-.32,-.032],[side*.077,-.32,-.103],[side*.077,.32,-.103])
+    // Each leaf follows the same bend, with gilt lines across the cut edges.
+    for(let n=0;n<24;n++){
+      const a=n/24, b=(n+1)/24
+      const color=new T.Color(0xffedb3).lerp(new T.Color(0xc57732),.44*Math.exp(-n*.32)).getHex()
+      quad(color,p(a,-.34),p(a,.34),p(b,.34),p(b,-.34))
+      for(const y of [-.34,.34]){
+        quad(amber,p(a,y),p(b,y),bound(b,y),bound(a,y))
+        for(const d of [-.018,-.043,-.066])thread(ivory,p(a,y,d),p(b,y,d))
+      }
+    }
+    quad(gold,p(1,-.34),p(1,.34),bound(1,.34),bound(1,-.34))
+    for(const d of [-.018,-.043,-.066])thread(copper,p(1,-.34,d),p(1,.34,d))
+    // Written lines follow the curved paper instead of crossing the gutter.
+    const ink=(y,start,end,h,color)=>{
+      for(let n=0;n<10;n++){
+        const a=start+(end-start)*n/10, b=start+(end-start)*(n+1)/10
+        quad(color,p(a,y,.004),p(a,y+h,.004),p(b,y+h,.004),p(b,y,.004))
+      }
+    }
+    for(const y of [-.291,.286])ink(y,.092,.919,.006,amber)
+    for(let n=0;n<3;n++)ink(-.136-.048*n,.15,n===2?.65:.848,.016,copper)
+    if(side>0){
+      ink(.194,.154,.73,.034,leather)
+      for(let n=0;n<5;n++)ink(.127-.047*n,.15,[.84,.73,.874,.815,.51][n],.015,copper)
+      stamp(gem,amber,p(.819,.213,.008),[.027,.037,.018])
+    }else{
+      // Illuminated M on the left leaf.
+      const mark=(u,y)=>p(u,y,.016)
+      for(const [u,v] of [[.72,.658],[.342,.28]])
+        quad(leather,mark(u,.205),mark(v,.205),mark(v,-.049),mark(u,-.049))
+      for(const u of [.66,.34]){
+        const s=u>.5?1:-1
+        quad(leather,mark(u+.029*s,.205),mark(u-.03*s,.205),mark(.5,.071),mark(.5,.011))
+      }
+      for(const y of [.238,-.083])stamp(gem,amber,mark(.5,y),[.046,.023,.018])
+    }
+  }
+  // Forked silk bookmark below the page block.
+  const a=[-.455,-.329,.116], b=[-.373,-.329,.137], c=[-.425,-.419,.168]
+  fold(ribbon,a,b,c)
+  fold(ribbon,a,c,[-.474,-.47,.17])
+  fold(ribbon,b,c,[-.391,-.472,.171])
+  thread(gold,[-.444,-.347,.141],[-.457,-.44,.175])
+  return finish()
+}
+
+// Curl the loose sheet around the spine. The outer edge trails the root
+// slightly during a turn, and settles into the curvature of the facing page.
+function leafTurn(figure){
+  const page=new T.PlaneGeometry(1,1,22,32)
+  const pos=page.attributes.position, uv=page.attributes.uv
+  const colors=[]
+  for(let i=0;i<pos.count;i++){
+    const u=uv.getX(i),row=Math.round(uv.getY(i)*32)
+    const ink=row>3&&row<29&&row%3===0&&u>.13&&u<.77+.08*Math.sin(row)
+    colors.push(...new T.Color(ink?0xd29343:0xffeda8).toArray())
+  }
+  page.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+  pos.setUsage(T.DynamicDrawUsage)
+  page.boundingSphere=new T.Sphere(new T.Vector3(),.75)
+  const sheet=new T.Mesh(page,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}))
+  sheet.name='Turning page'
+  figure.add(sheet)
+  return time=>{
+    const f=(time%5.6)/1.95
+    sheet.visible=f<1
+    if(!sheet.visible)return
+    const phase=Math.PI*f*f*(3-2*f)
+    const lift=Math.sin(phase)
+    for(let i=0;i<pos.count;i++){
+      const u=uv.getX(i),v=uv.getY(i)
+      const angle=phase+lift*(.42*(.5-u)+.29*(v-.5))
+      const radius=.009+.542*u
+      pos.setXYZ(i,radius*Math.cos(angle),.678*(v-.5)+.038*lift*u*u,
+        pageDepth(u)-.008+.03*Math.min(1,lift*6)+radius*Math.sin(angle)*.85)
+    }
+    pos.needsUpdate=true
+  }
+}
+
 function glowMap(){
   const pixels=new Uint8Array(64*64*4)
   for(let i=0;i<4096;i++){
@@ -252,9 +354,10 @@ function glowMap(){
 export function makeExhibits(scene,sites){
   const wood=trestle(), ring=dial(), texture=glowMap()
   const starChart=atlas()
-  const figures={hermes:logicBoard(),frontera:citadel(),'software-factory':folio(),
+  const figures={bio:memoir(),hermes:logicBoard(),frontera:citadel(),'software-factory':folio(),
     'bastion-one':starChart,epicatlas:starChart}
   const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')
+  const tables=[]
   const pieces=sites.map(({x,y,z,yaw,project},index)=>{
     const group=new T.Group()
     group.name='Exhibit '+project
@@ -263,6 +366,7 @@ export function makeExhibits(scene,sites){
     const dial=ring.clone()
     const figure=figures[project].clone()
     const transmit=project==='hermes'?signals(figure):null
+    const turn=project==='bio'?leafTurn(figure):null
     const aura=new T.Sprite(new T.SpriteMaterial({
       map:texture,color:gold,transparent:true,depthWrite:false,opacity:.41,
     }))
@@ -280,6 +384,7 @@ export function makeExhibits(scene,sites){
       : null
     if(scan)figure.add(scan)
     group.add(wood.clone(),dial,figure,aura,motes)
+    tables.push(group)
     scene.add(group)
     let focus=0
     return (dt,seconds,active)=>{
@@ -291,6 +396,10 @@ export function makeExhibits(scene,sites){
       figure.scale.setScalar(.92+.118*focus)
       figure.rotation.y=project==='frontera'?t*.46:.38*Math.sin(t*.86)
       if(transmit)transmit(t)
+      if(turn){
+        figure.rotation.x=-.31
+        turn(reduced?.matches?3:seconds+3.5)
+      }
       figure.rotation.z=.047*Math.sin(t*.95)
       if(scan)scan.position.y=.225*Math.sin(t*1.95)
       aura.position.y=lift
@@ -311,5 +420,10 @@ export function makeExhibits(scene,sites){
     pieces.forEach((animate,i)=>animate(dt,elapsed,i===activeIndex))
   }
   update(0,-1)
-  return update
+  function hit(index,camera,pointer){
+    const ray=new T.Raycaster()
+    ray.setFromCamera(pointer,camera)
+    return ray.intersectObject(tables[index]).some(({object})=>object.isMesh && object.visible)
+  }
+  return {update,hit}
 }

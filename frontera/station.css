@@ -28,6 +28,7 @@
 .read-more { color:var(--rust); font-size:14px; gap:4px; font-weight:600 }
 .read-more svg { width:15px }
 .read-more:hover { text-decoration:underline; text-underline-offset:3px }
+.station .read-more:focus-visible { outline-offset:2px; border-radius:2px }
 .station-notes,.hm-tech { scroll-margin:14px }
 .station-body [tabindex="-1"]:focus { outline:none }
 .station :focus-visible,.project-index :focus-visible { outline: 2px solid var(--rust); outline-offset:-3px }

@@ -1,4 +1,3 @@
-import _React from 'react';
 import { Image, Title, Text, Space, List } from '@mantine/core';
 import Carousel from '../utils/carousel';
 import '../home/home.css';
@@ -20,7 +19,7 @@ function AboutMe() {
             <div className="announcement">
                 <span className="announcement-dot" />
                 <p className="announcement-text">
-                    <strong>Personal news:</strong> Jayde and I are expecting our first baby. Biggest project of the year by far.
+                    Jayde and I welcomed our first baby. <a href="/#bio">Meet my family in Frontera</a>.
                 </p>
             </div>
 
@@ -79,10 +78,8 @@ function AboutMe() {
             <section className="section">
                 <div className="section-label">Beyond the job</div>
                 <Text style={{ lineHeight: 1.7, maxWidth: 760 }}>
-                    Outside of work there&apos;s a lot more to me. My wife Jayde and I are
-                    expecting our first baby, so the next chapter is going to look pretty
-                    different (and pretty great). We&apos;ve already got a full household
-                    of fur babies. I&apos;m a hardcore gamer, a tech geek, and I love rock
+                    My wife Jayde and I share our home with our baby, our dogs and our cats.
+                    I&apos;m a hardcore gamer, a tech geek, and I love rock
                     climbing and snowboarding. When I&apos;m not doing all that I&apos;m
                     usually deep in a side project, whether that&apos;s this website, Unity games, or
                     whatever else catches my attention.
@@ -96,7 +93,7 @@ function AboutMe() {
                     <List.Item>Simplifying complex datasets so teams and clients can make decisions quickly.</List.Item>
                     <List.Item>Partnering closely with people, not just code, to understand needs and lead projects.</List.Item>
                     <List.Item>Growing into management and leadership while staying hands-on with the work.</List.Item>
-                    <List.Item>Being a great dad to our soon-to-arrive little one.</List.Item>
+                    <List.Item>Being a great dad.</List.Item>
                 </List>
             </section>
         </div>

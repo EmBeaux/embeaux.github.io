@@ -249,7 +249,9 @@ function controls(camera,game,world,scene,tour) {
     surface.classList.add('pointer')
     surface.focus({preventScroll:true})
     surface.setPointerCapture(e.pointerId)
-    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.button===2||e.shiftKey||panning})
+    const tap=!!tour&&!model&&pointers.size===0
+    for(const p of pointers.values())p.tap=false
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY,pan:e.button===2||e.shiftKey||panning,tap})
     spin=tilt=intro=0
     last=e.timeStamp
   }
@@ -274,13 +276,20 @@ function controls(camera,game,world,scene,tour) {
       tilt=T.MathUtils.lerp(tilt,clamp(de/dt,-4,4),.48)
     }else{
       if(!dx&&!dy)return
+      // Filter small touch movements before breaking away from the guide.
+      if(p.tap && Math.hypot(dx,dy)<6)return
+      p.tap=false
       tour?.manual()
       yaw-=dx*.005;pitch=clamp(pitch-dy*.005,-1.27,1.23)
     }
     p.x=e.clientX;p.y=e.clientY;last=e.timeStamp
   }
   surface.onlostpointercapture=surface.onpointercancel=surface.onpointerup=e=>{
+    const p=pointers.get(e.pointerId)
     if(!pointers.delete(e.pointerId))return
+    if(p.tap && e.type==='pointerup' && Math.hypot(e.clientX-p.x,e.clientY-p.y)<6){
+      tour.tap(camera,new T.Vector2(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight))
+    }
     if(e.timeStamp-last>80||e.type==='pointercancel'||pointers.size)spin=tilt=0
   }
   home();street();updateMode()

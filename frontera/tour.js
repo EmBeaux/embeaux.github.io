@@ -3,7 +3,8 @@ import { makeExhibits } from './exhibits.js'
 import { makeGuide } from './guide.js'
 
 // Offsets from each native front door, keeping clear of resident entrances.
-// The four main tables form a walking route. The others open related chapters.
+// The biography stands just inside the village gate, independent of the ten doors.
+const welcome={x:-4.1,z:11.05,yaw:.71,slug:'bio',project:'bio'}
 const doors=[
   ['hermes-worker',-.76,-1.29], ['factory-app',.46,-1.55],
   ['dependencies',.96,.99], ['hermes-review',-.94,1.30],
@@ -12,8 +13,9 @@ const doors=[
   ['factory-plan',.72,1.19], ['hermes',-.9,-1.22]
 ]
 const route=[
-  {house:9, eye:[-.88,10.73], host:[1.04,8.35], via:[[0,15.65],[-.28,12.35]]},
-  {house:6, eye:[-2.25,4.23], host:[-4.04,2.21], via:[[-.35,7.62],[-1.02,5.58]]},
+  {house:doors.length, eye:[-1.39,13.62], host:[-2.69,10.65], via:[[-.32,15.6]], hostVia:[[-.32,15.6],[-1,14.24]], left:true},
+  {house:9, eye:[-.88,10.73], host:[1.04,8.35], via:[[-.28,12.35]], hostVia:[[-.08,9.83]]},
+  {house:6, eye:[-2.25,4.23], host:[-4.04,2.21], via:[[-.35,7.62],[-1.02,5.58]], left:true},
   {house:7, eye:[.58,.42], host:[2.51,-1.48], via:[[-1.43,3.35],[-.12,1.96]], hostVia:[[-2.2,1.28],[0,-.27]]},
   {house:5, eye:[.81,-9.86], host:[.04,-12.5], via:[[.15,-3.67],[.06,-7.8]]}
 ]
@@ -30,6 +32,7 @@ export function createVisit(scene,game,houses,ui){
     const project=slug.startsWith('hermes')?'hermes':slug.startsWith('factory')?'software-factory':slug==='dependencies'?'bastion-one':slug
     return {x,z,y:game._height(x,z),yaw:h.yaw,slug,project}
   })
+  sites.push({...welcome,y:game._height(welcome.x,welcome.z)})
   const art=makeExhibits(scene,sites)
   const guide=makeGuide()
   const man=guide.model
@@ -157,7 +160,7 @@ export function createVisit(scene,game,houses,ui){
       }else if(phase==='walking'){
         speed=walkPath(dt);gesture='walk'
       }else if(phase==='stop'){
-        gesture=index===1?'point-left':'point'
+        gesture=route[index].left?'point-left':'point'
       }else{
         near=nearby(x,z)
         const dx=x-man.position.x,dz=z-man.position.z
@@ -167,7 +170,7 @@ export function createVisit(scene,game,houses,ui){
     }
     if(phase!=='free'||model)man.visible=contact.visible=true
     guide.animate(dt,speed,gesture)
-    art(dt,model?-1:phase==='stop'?route[index].house:phase==='free'?near:-1)
+    art.update(dt,model?-1:phase==='stop'?route[index].house:phase==='free'?near:-1)
     publish()
     if(phase==='free')return null
     // Move down the approach path on portrait screens to fit the guide and exhibit.
@@ -194,6 +197,11 @@ export function createVisit(scene,game,houses,ui){
   }
   place(...start,0)
   if(reduced.matches)greet()
-  return {action,update,manual,collide,paused:ui.paused,
+  function tap(camera,pointer){
+    if(!model&&!quiet&&near>=0&&(phase==='stop'||phase==='free')&&art.hit(near,camera,pointer)){
+      action('interact')
+    }
+  }
+  return {action,update,manual,collide,tap,paused:ui.paused,
     mode(m,p){model=m;panning=p;publish()}}
 }
