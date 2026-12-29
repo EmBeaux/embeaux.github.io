@@ -375,14 +375,21 @@ export async function start(ui){
   const people=residents(scene,game,models[8])
   const tour=ui?.create(scene,game,houses,ui)
   const control=controls(camera,game,world,scene,tour)
-  let then=performance.now()
+  let then=performance.now(),painted=false,ambient=0
   function frame(now){
     const dt=clamp((now-then)/1000,0,.16)
     then=now
-    if(!document.hidden&&!ui?.paused()){
-      people(dt)
-      control.move(dt)
+    if(!document.hidden){
+      // Keep the street alive around the dialog without advancing the tour.
+      // Paint once even if a direct project link opened before loading finished.
+      const reading=ui?.paused()
+      ambient+=dt
+      if(reading&&painted&&ambient<1/15){requestAnimationFrame(frame);return}
+      if(!reading||!reduceMotion.matches||!painted)people(ambient)
+      ambient=0
+      if(!reading||!painted)control.move(reading?0:dt)
       renderer.render(scene,camera)
+      painted=true
     }
     requestAnimationFrame(frame)
   }

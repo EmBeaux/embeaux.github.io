@@ -8,16 +8,24 @@ for **Follow Matt** and goes directly to each stop. **Resume tour** returns
 to the current stop. After the fourth stop, **Restart tour** returns to the greeting.
 
 Each of the ten houses has a table outside. The guided route visits Hermes,
-Software Factory, EpicAtlas with Bastion One, and Frontera. The other tables
+Software Factory, Bastion One, and Frontera. The other tables
 revisit those projects and open related details. Press E or select **Interact**
-to pause the village and open the project. **Back to village** returns to the
-same scene. Escape closes an enlarged screenshot first. On the homepage,
+to hold the camera and open only that project in a React dialog. Villagers
+keep walking unless the visitor prefers reduced motion. Close with the X,
+Escape or a click outside the dialog to return to the same stop. On the homepage,
 **Island view** keeps your place on the tour. Drag to orbit or select **Pan**
 and drag. A two-finger gesture pans and zooms the model.
 
-`/projects/` opens the project gallery directly. This page is also the fallback
-when WebGL 2 or WebAssembly is unavailable. Its Frontera tab embeds
-`/frontera/?embed=1` with a transparent background. Drag the
+`/projects/` is a separate project index for visitors without WebGL 2 or
+WebAssembly. The same dialogs support direct links to `#hermes`,
+`#software-factory`, `#bastion-one` and `#frontera`. Old EpicAtlas and
+Dependencies links resolve to Bastion One. Hermes follows the forge task
+through a six-step board. Software Factory uses sample routes and real
+delivery metrics. Bastion One shows captured viewer data with local pan,
+zoom and DUT controls. The game gallery contains two silent clips and two
+stills from the native PC build. Video playback is user-initiated.
+
+The independent `/frontera/?embed=1` view has a transparent background. Drag the
 free-floating model in either axis, pinch or use the mouse wheel after
 focusing the island to zoom, and use **Walk the village** or V for street
 level. Use WASD or hold the touch controls to move, drag to look, and press

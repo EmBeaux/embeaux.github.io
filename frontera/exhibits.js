@@ -131,30 +131,49 @@ function dial(){
   return finish()
 }
 
-function swifts(){
-  const {fold,stamp,circle,thread,finish}=workshop()
-  circle(.26,0,gold,1.2)
-  circle(.29,0,amber,-.95)
-  stamp(gem,ivory,[0,0,0],[.065,.155,.065])
-  for(let i=0;i<3;i++){
-    const a=i*tau/3, y=[.13,-.105,.025][i]
-    const bird=(x,h,z)=>[(.325+x)*Math.cos(a)-z*Math.sin(a),y+h,(.325+x)*Math.sin(a)+z*Math.cos(a)]
-    const nose=bird(0,.026,.183), chest=bird(0,-.032,.04), back=bird(0,.028,.02), tail=bird(0,.004,-.116)
-    for(const sign of [-1,1]){
-      const wrist=bird(.114*sign,.072,.04),tip=bird(.227*sign,.123,-.114)
-      const elbow=bird(.112*sign,.034,-.036),fork=bird(.062*sign,.012,-.193)
-      fold(amber,nose,chest,wrist);fold(ivory,nose,back,wrist)
-      fold(gold,back,wrist,elbow);fold(ivory,wrist,elbow,tip)
-      fold(amber,back,elbow,tail);fold(copper,chest,tail,elbow)
-      fold(gold,tail,elbow,fork)
-      thread(ivory,nose,wrist,tip)
-      thread(gold,fork,tail)
+// The upper run carries the brief out. The lower one brings evidence home.
+// These six stations match the readable circuit in the project detail.
+const circuit=[[-.4,.193],[0,.193],[.4,.193],[.4,-.193],[0,-.193],[-.4,-.193]]
+function logicBoard(){
+  const {stamp,thread,finish}=workshop()
+  circuit.forEach(([x,y],i)=>{
+    const [nx,ny]=circuit[(i+1)%circuit.length]
+    const c=i<3?gold:ivory
+    const turn=i===2||i===5?Math.PI/4:0
+    stamp(box,copper,[x,y,0],[.219,.182,.058],[0,0,turn])
+    stamp(box,c,[x,y,0],[.204,.167,.075],[0,0,turn])
+    stamp(box,dark,[x,y,0],[.17,.139,.084],[0,0,turn])
+    stamp(gem,c,[x,y,0],[.046,.054,.102])
+    // The tracks have actual thickness so they survive at street distance.
+    const vertical=x===nx
+    const mid=[(x+nx)/2,(y+ny)/2,0]
+    stamp(box,c,mid,vertical?[.018,.28,.014]:[.27,.018,.014])
+    for(const k of [-1,1]){
+      const dx=vertical?k*.043:0,dy=vertical?0:k*.043
+      thread(amber,[x+dx,y+dy,0],[nx+dx,ny+dy,0])
     }
-    const wake=[]
-    for(let j=0;j<=13;j++)wake.push(point(.33,a-.6-j*.063,y-.03*j/13))
-    thread(amber,...wake)
+  })
+  for(const k of [-1,1]){
+    thread(gold,[-.527,.16*k,0],[-.585,.16*k,0],[-.585,.31*k,0],[-.52,.372*k,0],[.52,.372*k,0],[.585,.31*k,0],[.585,.16*k,0],[.527,.16*k,0])
+    stamp(gem,ivory,[0,.372*k,0],[.052,.03,.025])
   }
   return finish()
+}
+
+function signals(figure){
+  const packets=new T.InstancedMesh(gem,new T.MeshBasicMaterial({color:0xfffad4}),3)
+  packets.frustumCulled=false
+  figure.add(packets)
+  const pose=new T.Matrix4()
+  return t=>{
+    for(let i=0;i<3;i++){
+      const phase=(t*.93+2*i)%6, j=Math.floor(phase), f=phase-j
+      const [x,y]=circuit[j], [nx,ny]=circuit[(j+1)%6]
+      pose.makeScale(.041,.041,.065).setPosition(x+(nx-x)*f,y+(ny-y)*f,.024)
+      packets.setMatrixAt(i,pose)
+    }
+    packets.instanceMatrix.needsUpdate=true
+  }
 }
 
 function citadel(){
@@ -232,7 +251,9 @@ function glowMap(){
 
 export function makeExhibits(scene,sites){
   const wood=trestle(), ring=dial(), texture=glowMap()
-  const figures={hermes:swifts(),frontera:citadel(),'software-factory':folio(),epicatlas:atlas()}
+  const starChart=atlas()
+  const figures={hermes:logicBoard(),frontera:citadel(),'software-factory':folio(),
+    'bastion-one':starChart,epicatlas:starChart}
   const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')
   const pieces=sites.map(({x,y,z,yaw,project},index)=>{
     const group=new T.Group()
@@ -241,6 +262,7 @@ export function makeExhibits(scene,sites){
     group.rotation.y=yaw
     const dial=ring.clone()
     const figure=figures[project].clone()
+    const transmit=project==='hermes'?signals(figure):null
     const aura=new T.Sprite(new T.SpriteMaterial({
       map:texture,color:gold,transparent:true,depthWrite:false,opacity:.41,
     }))
@@ -267,7 +289,8 @@ export function makeExhibits(scene,sites){
       dial.rotation.y=t*.28
       figure.position.y=lift
       figure.scale.setScalar(.92+.118*focus)
-      figure.rotation.y=project==='hermes'?-t*.83:project==='frontera'?t*.46:.38*Math.sin(t*.86)
+      figure.rotation.y=project==='frontera'?t*.46:.38*Math.sin(t*.86)
+      if(transmit)transmit(t)
       figure.rotation.z=.047*Math.sin(t*.95)
       if(scan)scan.position.y=.225*Math.sin(t*1.95)
       aura.position.y=lift

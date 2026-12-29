@@ -13,7 +13,7 @@ const houses = Array.from({ length: 10 }, (_, i) => ({
 const motion = {matches: false}
 globalThis.matchMedia = () => motion
 const {createVisit} = await import('../frontera/tour.js')
-const expected = ['hermes', 'software-factory', 'epicatlas', 'frontera']
+const expected = ['hermes', 'software-factory', 'bastion-one', 'frontera']
 
 for (const [width, height, reduce] of [[1152,700,false],[390,844,false],[390,844,true]]) {
   globalThis.innerWidth = width

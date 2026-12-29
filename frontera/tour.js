@@ -8,7 +8,7 @@ const doors=[
   ['hermes-worker',-.76,-1.29], ['factory-app',.46,-1.55],
   ['dependencies',.96,.99], ['hermes-review',-.94,1.30],
   ['frontera',-.72,-1.12], ['frontera',1.54,1.04],
-  ['software-factory',.48,1.51], ['epicatlas',-.75,1.36],
+  ['software-factory',.48,1.51], ['bastion-one',-.75,1.36],
   ['factory-plan',.72,1.19], ['hermes',-.9,-1.22]
 ]
 const route=[
@@ -27,7 +27,7 @@ export function createVisit(scene,game,houses,ui){
   const sites=houses.map((h,i)=>{
     const [slug,dx,dz]=doors[i]
     const x=h.doorX+dx,z=h.doorZ+dz
-    const project=slug.startsWith('hermes')?'hermes':slug.startsWith('factory')?'software-factory':slug==='dependencies'?'epicatlas':slug
+    const project=slug.startsWith('hermes')?'hermes':slug.startsWith('factory')?'software-factory':slug==='dependencies'?'bastion-one':slug
     return {x,z,y:game._height(x,z),yaw:h.yaw,slug,project}
   })
   const art=makeExhibits(scene,sites)

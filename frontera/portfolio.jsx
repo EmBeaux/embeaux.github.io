@@ -1,35 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { IconMap, IconBooks, IconX, IconArrowRight, IconWalk, IconHandMove, IconRotate, IconPlus, IconMinus, IconCompass } from '@tabler/icons-react'
+import { IconMap, IconBooks, IconArrowRight, IconWalk, IconHandMove, IconRotate, IconPlus, IconMinus, IconCompass } from '@tabler/icons-react'
+import { Station } from './Station.jsx'
+import { stationName, stationFor } from './stations.js'
 
-const names = {hermes:'Hermes',frontera:'Frontera','software-factory':'Software Factory',epicatlas:'EpicAtlas'}
-const links = [...Object.keys(names),'dependencies','hermes-worker','hermes-review','factory-plan','factory-app']
 function currentProject() {
   const name = location.hash.slice(1)
   if (['/','/about-me','about-me','/about-me/','about-me/'].includes(name)) location.replace('/experience/'+location.hash)
-  return links.includes(name) ? name : null
-}
-
-function Projects({project, close}) {
-  const box = useRef(null)
-  const frame = useRef(null)
-  useEffect(()=>{
-    const dialog = box.current
-    dialog.showModal()
-    const onMessage = e=>{
-      if(e.origin===location.origin && e.source===frame.current?.contentWindow && e.data==='close-project')dialog.close()
-    }
-    window.addEventListener('message',onMessage)
-    return ()=>window.removeEventListener('message',onMessage)
-  },[])
-  return <dialog ref={box} onClose={close} aria-label="Project gallery"
-    onClick={e=>{if(e.target===box.current)box.current.close()}}>
-    <div className="gallery">
-      <div className="gallery-top"><span><IconBooks size={19}/> Matthew Bowler &nbsp; / &nbsp; Projects</span>
-        <button onClick={()=>box.current.close()} aria-label="Close projects">Back to village <IconX size={19}/></button>
-      </div>
-      <iframe title="Interactive portfolio" src={'/projects/#'+project} ref={frame}/>
-    </div>
-  </dialog>
+  return stationFor(name) ? name : null
 }
 
 export default function Portfolio(){
@@ -70,12 +47,12 @@ export default function Portfolio(){
   const free=phase==='free'
   const stop=phase==='stop'
   const walking=phase==='walking'
-  const chapter=['Hermes','Software Factory','EpicAtlas','Frontera'][index]
+  const chapter=['Hermes','Software Factory','Bastion One','Frontera'][index]
   const story=[
-    'I built Hermes to coordinate the agents working on this village. Those birds above the table represent the swarm.',
+    'I built a swarm to help make Frontera. Follow a request through Hermes and see why I sent the forge back for another pass.',
     'This is Software Factory. I built it so a consultant could describe a tool in plain English and get a working app.',
-    'I used Bastion One’s viewer to trace how EpicAtlas sorted thousands of Grafana commits. Take a look at the swarm and its dependencies.',
-    'This last model is where we’re standing. Frontera runs part of my C++ game in your browser using WebAssembly.'
+    'When a worker gets stuck, how do you know what else is waiting on it? I’ll show you the trace in Bastion One.',
+    'This island runs a small part of my C++ game in your browser. Come see the full game in motion.'
   ]
   return <main id="walk" className={model?'overhead':''}>
     <canvas id="island" aria-hidden="true"/>
@@ -87,12 +64,12 @@ export default function Portfolio(){
       <a href="/projects/">Browse projects</a>
       {failed && <button onClick={()=>location.reload()}>Retry</button>}
     </div>}
-    <div className="hud" hidden={waiting||quiet}>
+    <div className="hud" hidden={waiting||quiet||!!project}>
       <header>
         <a className="signature" href="/experience/" aria-label="Matthew Bowler’s experience"><b>Matthew Bowler</b><span>8 years building software</span></a>
         <nav aria-label="Site">
           <a href="/experience/">Experience ↗</a>
-          <button onClick={()=>open('hermes')}><IconBooks/>Projects</button>
+          <button onClick={()=>open('projects')}><IconBooks/>Projects</button>
           <button id="view" className="paper" onClick={()=>act('view')}>{model?<IconWalk/>:<IconMap/>}{model?'Street view':'Island view'}</button>
         </nav>
       </header>
@@ -114,7 +91,7 @@ export default function Portfolio(){
           {walking && <p className="route" aria-live="polite">On the way to {chapter}</p>}
           {free && !near && <p className="route">Find a glowing table to explore a project.</p>}
           <div className="choices">
-            {(stop || free&&near) && <button id="interact" className="paper" onClick={()=>act('interact')}><kbd>E</kbd> Interact{free?' · '+names[near]:''}</button>}
+            {(stop || free&&near) && <button id="interact" className="paper" onClick={()=>act('interact')}><kbd>E</kbd> Interact{free?' · '+stationName(near):''}</button>}
             {!free&&!walking&&!stop && <button className="paper" onClick={()=>act('next')}>Follow Matt <IconArrowRight/></button>}
             {stop&&<button className="step" onClick={()=>act('next')}>{index===3?'Finish tour':'Next stop'} <IconArrowRight/></button>}
             {walking && <button className="step" onClick={()=>act('skip')}>Skip walk <IconArrowRight/></button>}
@@ -124,10 +101,10 @@ export default function Portfolio(){
         {free && <div className="hints">WASD to move &nbsp; · &nbsp; Drag to look</div>}
       </>}
     </div>
-    <div id="pad" hidden={!free||model||quiet} aria-label="Walk">
+    <div id="pad" hidden={!free||model||quiet||!!project} aria-label="Walk">
       {['W','A','S','D'].map((key,i)=><button key={key} aria-label={['Forward','Step left','Back','Step right'][i]} data-code={'Key'+key}>{['↑','←','↓','→'][i]}</button>)}
     </div>
     {quiet && <button id="reveal" onClick={()=>act('quiet')}>Show controls</button>}
-    {project&&<Projects key={project} project={project} close={close}/>}
+    {project&&<Station key={project} project={project} open={open} close={close}/>}
   </main>
 }
